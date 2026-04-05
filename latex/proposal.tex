@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{fontspec}
+\usepackage{emoji}
+
+\setmainfont{TeX Gyre Heros}
+\setsansfont{TeX Gyre Heros}
+
+% Emoji with Unicode character for reference
+% #1 = emoji package name (e.g. hot-dog), #2 = Unicode character (unused, kept for documentation)
+\newcommand{\textemoji}[2]{\emoji{#1}}
+
+\geometry{
+    a4paper,
+    left=1.2in,
+    right=1.2in,
+    top=1.1in,
+    bottom=1.1in,
+    headheight=14pt
+}
+
+\definecolor{accent}{HTML}{1a1a1a}
+\definecolor{muted}{HTML}{666666}
+\definecolor{link}{HTML}{2563eb}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=link,
+    urlcolor=link,
+    citecolor=link
+}
+
+% Clean header — just page number, no rules
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Section styling — clean, left-aligned, generous spacing
+\titleformat{\section}
+    {\large\bfseries\color{accent}}
+    {}{0em}{}
+\titlespacing*{\section}{0pt}{2em}{0.6em}
+
+\titleformat{\subsection}
+    {\normalsize\bfseries\color{accent}}
+    {}{0em}{}
+\titlespacing*{\subsection}{0pt}{1.4em}{0.3em}
+
+% Tighter lists
+\setlist[itemize]{nosep, leftmargin=1.2em, label={\small\textcolor{muted}{\textbullet}}}
+\setlist[description]{nosep, leftmargin=0em, font=\normalfont\bfseries}
+
+\graphicspath{{../images/}{../screenshots/}}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+% CJK font for Chinese characters
+\newfontface\cjkfont{FandolSong-Regular.otf}[Path=/usr/share/texmf-dist/fonts/opentype/public/fandol/]
+
+% Inline salami icon — matches native emoji size and baseline
+\newcommand{\salami}{%
+  \raisebox{-0.15em}{\includegraphics[height=1.15em]{salami_color.pdf}}%
+}
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\thispagestyle{fancy}
+
+\vspace*{0.5em}
+
+{\fontsize{22}{26}\selectfont\bfseries Proposal for Emoji: SALAMI}
+
+\vspace{0.8em}
+
+{\color{muted}
+Submitter: Maxim Borodin\\[0.2em]
+Date: April 5, 2026
+}
+
+% ============================================================
+% 1. IMAGES
+% ============================================================
+\section{Images}
+
+Color and black-and-white sample images at 72\texttimes72 and 18\texttimes18 pixels. Final vendor implementations would follow each platform's design language.
+
+\vspace{0.8em}
+
+\begin{minipage}[t]{0.48\textwidth}
+{\small\color{muted}Color}\\[0.5em]
+\includegraphics[width=72px]{salami_72x72_color.png}\hspace{1.5em}%
+\includegraphics[width=18px]{salami_18x18_color.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+{\small\color{muted}Black \& White}\\[0.5em]
+\includegraphics[width=72px]{salami_72x72_bw.png}\hspace{1.5em}%
+\includegraphics[width=18px]{salami_18x18_bw.png}
+\end{minipage}
+
+\vspace{0.8em}
+
+{\small\color{muted}License:} All sample images are my own original work. I am the sole owner of all intellectual property rights to these images and warrant that no third-party rights are infringed. These images are submitted under the terms of the Emoji Proposal Agreement \& License.
+
+% ============================================================
+% 2. IDENTIFICATION
+% ============================================================
+\section{Identification}
+
+\begin{description}
+    \item[CLDR Short Name] salami
+    \item[CLDR Keywords] sausage | cured meat | deli | cold cuts | charcuterie | pepperoni | chorizo | sucuk | cervelat
+    \item[Category] Food \& Drink → food-prepared
+    \item[Proposed Codepoint] New Code Point
+\end{description}
+
+\vspace{0.4em}
+
+Proposed ordering: after U+1F953 BACON and before U+1F354 HAMBURGER in \emph{food-prepared} (\href{https://unicode.org/emoji/charts/emoji-ordering.html#food-prepared}{Emoji Ordering Chart}):
+
+\vspace{0.6em}
+\begin{center}
+\begin{tikzpicture}[
+  e/.style={inner sep=2pt, font=\LARGE},
+  h/.style={inner sep=4pt, font=\LARGE,
+            draw=muted, line width=0.8pt,
+            rounded corners=3pt}
+]
+  \node[e] (n1) {\emoji{meat-on-bone}};
+  \node[e, right=4pt of n1] (n2) {\emoji{poultry-leg}};
+  \node[e, right=4pt of n2] (n3) {\emoji{cut-of-meat}};
+  \node[e, right=4pt of n3] (n4) {\emoji{bacon}};
+  \node[h, right=4pt of n4] (sal) {\salami{}};
+  \node[e, right=4pt of sal] (n5) {\emoji{hamburger}};
+  \node[e, right=4pt of n5] (n6) {\emoji{french-fries}};
+  \node[e, right=4pt of n6] (n7) {\emoji{pizza}};
+  \node[below=5pt of sal, font=\footnotesize\itshape\color{muted}] {proposed};
+\end{tikzpicture}
+\end{center}
+
+% ============================================================
+% 3. SELECTION FACTORS — INCLUSION
+% ============================================================
+\section{Selection Factors for Inclusion}
+
+\subsection{Multiple Meanings}
+
+Salami has well-established metaphorical uses beyond its literal meaning:
+
+\begin{itemize}
+    \item \textbf{Salami slicing / salami tactics} --- a well-known political and business strategy of achieving a goal through small incremental actions. Widely used in journalism, political science, cybersecurity (``salami attack''), and everyday discourse
+    \item \textbf{Charcuterie culture} --- salami as metonym for the broader artisanal food movement
+\end{itemize}
+
+\subsection{Use in Sequences}
+
+The salami emoji enables expressive combinations not currently possible with existing emoji:
+
+\begin{itemize}
+    \item \textemoji{baguette-bread}{🥖} + \salami{} + \textemoji{cheese-wedge}{🧀} --- sandwich / deli lunch
+    \item \salami{} + \textemoji{cheese-wedge}{🧀} + \textemoji{wine-glass}{🍷} --- charcuterie board / wine night
+    \item \salami{} + \textemoji{pizza}{🍕} --- pepperoni pizza (pepperoni is an American variety of salami)
+    \item \textemoji{kitchen-knife}{🔪} + \salami{} --- ``salami slicing'' / cutting into pieces
+    \item \salami{} + \textemoji{flag-italy}{🇮🇹} --- Italian food culture
+    \item \salami{} + \textemoji{bacon}{🥓} + \textemoji{cheese-wedge}{🧀} --- breakfast / brunch board
+\end{itemize}
+
+\subsection{Breaks New Ground}
+
+Yes. There is currently no emoji representing cured or deli meat. Salami is visually and conceptually distinct from all existing meat emoji (see Selection Factors for Exclusion).
+
+\subsection{Distinctiveness}
+
+Salami has a highly distinctive visual identity:
+
+\begin{itemize}
+    \item Cylindrical shape with a characteristic sliced cross-section
+    \item Marbled interior pattern (white fat spots in red/pink meat)
+    \item Dark outer casing contrasting with the interior
+    \item Remains recognizable even at 18\texttimes18 pixels
+\end{itemize}
+
+\subsection{Expected Usage Level}
+
+Salami is one of the most widely consumed cured meats globally:
+
+\begin{itemize}
+    \item ``Salami'' shows sustained search interest comparable to the \emph{elephant} emoji baseline in Google Trends (see Evidence of Frequency)
+    \item The term appears across multiple languages with similar spelling: \emph{salami} (English, German), \emph{salam} (Turkish), \emph{salame} (Italian, Portuguese)
+    \item Users actively create custom salami emoji to compensate for the gap: custom emotes appear on Discord (emoji.gg), Slack (slackmojis.com), Twitch via FrankerFaceZ (\textasciitilde430+ channels) and BTTV/7TV, and as paid Creators' Emoji on LINE Store
+\end{itemize}
+
+\subsection{Completeness}
+
+Adding salami fills a notable gap in the food emoji inventory. Existing coverage includes grilled/cooked meat (\textemoji{meat-on-bone}{🍖} \textemoji{cut-of-meat}{🥩} \textemoji{poultry-leg}{🍗}) and processed meat (\textemoji{hot-dog}{🌭} \textemoji{bacon}{🥓}), but there is \textbf{no cured or deli meat emoji} of any kind. Salami would be the first representative of this category.
+
+\subsection{Compatibility}
+
+N/A. No major messaging platform currently includes a salami as a built-in emoji or sticker.
+
+
+% ============================================================
+% 4. SELECTION FACTORS — EXCLUSION
+% ============================================================
+\section{Selection Factors for Exclusion}
+
+This section addresses each standard exclusion factor.
+
+\subsection{Already Representable}
+
+No existing emoji or ZWJ sequence represents salami. The closest candidates are all visually and conceptually distinct:
+
+\begin{itemize}
+    \item \textemoji{hot-dog}{🌭} \textbf{HOT DOG} --- frankfurter in a bun, different product and form
+    \item \textemoji{bacon}{🥓} \textbf{BACON} --- flat strips, different category
+    \item \textemoji{meat-on-bone}{🍖} \textbf{MEAT ON BONE} --- unprocessed meat
+    \item \textemoji{cut-of-meat}{🥩} \textbf{CUT OF MEAT} --- raw steak
+\end{itemize}
+
+None can substitute for a cured, sliced sausage with a distinctive marbled cross-section. There is no cured-sausage or deli-meat emoji of any kind.
+
+\subsection{Overly Specific}
+
+Salami's cross-section---dark casing, pink-red interior, white fat spots---is instantly recognizable and visually representative of dry-cured sausages as a whole. A single salami emoji can naturally stand for:
+
+\begin{itemize}
+    \item \textbf{Italian:} salame (Genoa, Milano, Soppressata)
+    \item \textbf{American:} pepperoni (the most popular pizza topping in the US)
+    \item \textbf{Spanish:} salchichón, chorizo seco
+    \item \textbf{Hungarian:} téliszalámi (a protected Hungaricum)
+    \item \textbf{German/Austrian:} Salami, Mettwurst
+    \item \textbf{Turkish/Middle Eastern:} sucuk, sujuk
+    \item \textbf{Eastern European:} kielbasa sucha (Polish dry sausage), sušená klobása (Czech/Slovak)
+    \item \textbf{East Asian:} lap cheong ({\cjkfont 臘腸}), Chinese cured sausage
+\end{itemize}
+
+Just as \textemoji{beer-mug}{🍺} stands for all beer and \textemoji{cheese-wedge}{🧀} stands for all cheese, the salami emoji serves as the single representative for this entire global food category---no further cured-sausage emoji would be needed.
+
+\subsection{Open-Ended}
+
+Encoding salami would not create pressure for an open-ended set of cured-meat emoji. Salami is the most iconic and globally recognized representative of cured sausages, much as \textemoji{hot-dog}{🌭} sufficiently represents the frankfurter/wiener category.
+
+\subsection{Transient}
+
+The modern salami recipe originated in Italy around 1730, building on centuries-old European salt-curing and fermentation traditions. It remains a staple food across Europe, the Americas, and parts of Asia and the Middle East. Americans alone consume over 250 million pounds of pepperoni annually (\emph{Convenience Store Decisions}, 2009).
+
+\subsection{Faulty Comparison}
+
+This proposal does not argue ``Hot Dog exists, therefore Salami should too.'' Salami stands on its own merits: it fills a genuine category gap (cured/deli meat), has rich metaphorical use, a distinctive visual form, and global cultural significance independent of any existing emoji.
+
+% ============================================================
+% 5. EVIDENCE OF FREQUENCY
+% ============================================================
+\section{Evidence of Frequency}
+
+All screenshots below were captured in an incognito browser window to exclude personalized results.
+
+% Unbreakable screenshot block: subsection title + description + image + caption
+\newcommand{\evidenceblock}[5]{%
+  \needspace{0.75\textheight}%
+  \vbox{%
+    \subsection{#1}%
+    #2%
+    \par\vspace{0.4em}%
+    \begin{minipage}{\textwidth}%
+      \centering%
+      \href{#3}{\includegraphics[width=\textwidth]{#4}}\\[0.3em]%
+      {\small\color{muted}#5}%
+    \end{minipage}%
+  }%
+  \par\vspace{0.5em}%
+}
+
+\evidenceblock{Google Search}
+{A Google Search for ``salami'' returns approximately 63.3 million results.}
+{https://www.google.com/search?q=salami&hl=en&gl=us}{google_search.png}
+{Google Search results for ``salami'' --- approximately 63,300,000 results}
+
+\evidenceblock{Google Video Search}
+{A Google Video Search for ``salami'' returns approximately 14.6 million results.}
+{https://www.google.com/search?q=salami&udm=7}{google_video_search.png}
+{Google Video Search results for ``salami'' --- approximately 14,600,000 results}
+
+\evidenceblock{Google Books Search}
+{A Google Books Search for ``salami'' returns approximately 1,000,000 results.}
+{https://www.google.com/search?tbm=bks&q=salami}{google_books_search.png}
+{Google Books Search results for ``salami'' --- approximately 1,000,000 results}
+
+\evidenceblock{Google Trends --- Web Search}
+{Google Trends data comparing ``salami'' to ``elephant'' (baseline) in worldwide Web Search from 2004 to present. The two terms show comparable search volume, with ``salami'' trending upward in recent years.}
+{https://trends.google.com/trends/explore?date=all&q=salami,elephant}{google_trends_web.png}
+{Google Trends --- Web Search interest over time: ``salami'' (blue) vs ``elephant'' (red), worldwide, 2004--present}
+
+\needspace{0.75\textheight}%
+\vbox{%
+Notably, in certain regions with strong cured-meat traditions, ``salami'' shows a pronounced upward trend. For example, in Germany ``salami'' has overtaken ``elephant'' in recent years and continues to grow rapidly:
+\par\vspace{0.4em}%
+\begin{minipage}{\textwidth}%
+  \centering%
+  \href{https://trends.google.com/trends/explore?date=all&geo=DE&q=salami,elephant}{\includegraphics[width=\textwidth]{google_trends_web_germany.png}}\\[0.3em]%
+  {\small\color{muted}Google Trends --- Web Search interest over time: ``salami'' (blue) vs ``elephant'' (red), Germany, 2004--present}%
+\end{minipage}%
+}
+\par\vspace{0.5em}
+
+\evidenceblock{Google Trends --- Image Search}
+{Google Trends data for ``salami'' vs ``elephant'' in worldwide Image Search, 2008 to present.}
+{https://trends.google.com/trends/explore?date=all_2008&gprop=images&q=salami,elephant}{google_trends_image.png}
+{Google Trends --- Image Search interest over time: ``salami'' (blue) vs ``elephant'' (red), worldwide, 2008--present}
+
+\evidenceblock{Google Books Ngram Viewer}
+{The Google Books Ngram Viewer shows ``salami'' in English-language literature from 1500 to 2019. Usage increases visibly from the mid-20th century, coinciding with post-war immigration and the spread of Italian food culture.}
+{https://books.google.com/ngrams/graph?content=salami\%2Celephant&year_start=1500&year_end=2019&corpus=en-2019&smoothing=3}{google_ngram.png}
+{Google Books Ngram Viewer: frequency of ``salami'' (blue) vs ``elephant'' (red) in English literature, 1500--2019}
+
+% ============================================================
+% 6. OTHER INFORMATION
+% ============================================================
+\newpage
+\section{Other Information}
+
+\subsection{Cultural Significance}
+
+Salami is culturally rooted in many regions:
+
+\begin{itemize}
+    \item \textbf{Italy} --- salame is a cornerstone of Italian food culture, with dozens of regional varieties and DOP/IGP protected designations
+    \item \textbf{Hungary} --- Téliszalámi (Pick Salami) is recognized as a national Hungaricum
+    \item \textbf{Germany \& Austria} --- a daily staple, integral to \emph{Brotzeit} and \emph{Jause} meals
+    \item \textbf{United States} --- pepperoni (an American salami) is the most popular pizza topping in the US, appearing on approximately 36\% of all pizzas produced nationally (\emph{Convenience Store Decisions}, 2009)
+    \item \textbf{Latin America} --- widely produced and consumed in Argentina, Brazil, and other countries with Italian immigrant heritage
+    \item \textbf{Turkey \& Middle East} --- sucuk and similar cured sausages are dietary staples
+\end{itemize}
+
+\subsection{Wikipedia Coverage}
+
+The Wikipedia article on salami exists in \href{https://www.wikidata.org/wiki/Q188655}{62 language editions}, covering all major world languages. For comparison, this is more than many already-encoded food emoji.
+
+\subsection{Design Rationale}
+
+The design pairs a whole stick with a sliced cross-section---dark casing ring, pink-red meat, white fat spots. This marbled circle is what makes salami instantly recognizable, even at 18\texttimes18 pixels. Vendors are free to adapt the style, but the cross-section should remain the focal element.
+
+\subsection{Personal Motivation}
+
+I like making grocery lists with emoji---bread \emoji{bread}, cheese \emoji{cheese-wedge}, tomatoes \emoji{tomato}, chicken \emoji{poultry-leg}, eggs \emoji{egg}. Everything finds its match. Everything except the deli section: there is no emoji for salami, sausage, or any kind of sliced deli meat. That weekly frustration is what started this proposal.
+
+\subsection{Author Information}
+
+\begin{description}
+    \item[Name] Maxim Borodin
+    \item[Email] hi@maximborodin.ru
+    \item[Affiliation] Independent submitter
+\end{description}
+
+\end{document}

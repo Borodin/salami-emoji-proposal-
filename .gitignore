@@ -1,0 +1,21 @@
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+.idea/
+.claude
+proposals/
+
+# Build artifacts (PDF and preview are kept in git)
+
+# Generated from SVG at build time
+images/salami_color.pdf
+images/salami_72x72_color.png
+images/salami_72x72_bw.png
+images/salami_18x18_color.png
+images/salami_18x18_bw.png
+
